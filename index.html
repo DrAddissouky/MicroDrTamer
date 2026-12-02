@@ -1,756 +1,369 @@
-<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Comprehensive Immunology &amp; Microbiology Test</title>
+<title>Microbiology & Infection Control – Comprehensive Exam Bank</title>
 <style>
-  body {
-    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #1a1a2e;
-    margin: 0; padding: 0;
-  }
-  h1, h2 {
-    text-align: center;
-    margin: 1rem 0;
-    color: #16213e;
-  }
-  .container {
-    max-width: 900px;
-    background: #fffdfaee;
-    margin: 20px auto 40px;
-    padding: 25px 30px 35px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-  }
-  form {
-    margin-top: 20px;
-  }
-  .question {
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #ccc;
-  }
-  .question:last-child {
-    border-bottom: none;
-  }
-  label {
-    cursor: pointer;
-    display: block;
-    margin: 6px 0;
-  }
-  input[type="text"] {
-    width: 98%;
-    padding: 6px 8px;
-    font-size: 14px;
-    border-radius: 5px;
-    border: 1px solid #aaa;
-  }
-  .match-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 10px;
-    margin-bottom: 25px;
-  }
-  .match-table th, .match-table td {
-    border: 1px solid #1a1a2e;
-    padding: 8px 12px;
-    text-align: center;
-  }
-  .match-table th {
-    background-color: #16213e;
-    color: white;
-  }
-  .match-table td {
-    background-color: #e3f2fd;
-  }
-  .btn-submit {
-    background-color: #16213e;
-    color: white;
-    border: none;
-    padding: 14px 25px;
-    font-size: 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    display: block;
-    width: 100%;
-    margin-top: 35px;
-    transition: background-color 0.3s ease;
-  }
-  .btn-submit:hover {
-    background-color: #0f1b33;
-  }
-  #result {
-    text-align: center;
-    font-size: 1.5rem;
-    margin-top: 30px;
-    font-weight: 700;
-    color: #16213e;
-  }
-  #submitName {
-    margin-top: 15px;
-    font-size: 1.1rem;
-    padding: 10px;
-    width: 100%;
-    border-radius: 6px;
-    border: 1px solid #aaa;
-  }
-  #timer {
-    text-align: right;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: #16213e;
-  }
-  footer {
-    text-align: center;
-    font-size: 0.9rem;
-    color: #16213eaa;
-    margin-top: 45px;
-    padding-bottom: 25px;
-  }
+  body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#f9fafb;margin:0;min-height:100vh}
+  main{max-width:960px;margin:1rem auto 3rem;background:#1e40afdd;padding:2rem 2.5rem 3rem;border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0/.4)}
+  h1,h2{text-align:center;text-shadow:0 0 4px #0009;margin-bottom:1rem}
+  h2{font-size:1.3rem;margin-top:2rem}
+  .sub{text-align:center;font-weight:600;margin:.3rem 0}
+  .small{text-align:center;font-size:.85rem;color:#c7d2fe}
+  #bar{position:sticky;top:0;z-index:5;background:#1e3a8a;text-align:center;padding:.5rem;font-weight:700;box-shadow:0 2px 8px #0006}
+  .q{background:#ffffff14;border-left:5px solid transparent;border-radius:8px;padding:.7rem 1rem;margin-bottom:.8rem}
+  .q.ok{border-left-color:#22c55e;background:#22c55e22}
+  .q.bad{border-left-color:#ef4444;background:#ef444422}
+  .q.part{border-left-color:#facc15;background:#facc1522}
+  .q p{margin:.1rem 0 .4rem;font-weight:600;color:#e0e7ff}
+  label{display:block;margin:.25rem 0;cursor:pointer}
+  input[type=radio]{margin-right:.5rem;cursor:pointer}
+  input[type=text],textarea,select{border-radius:6px;border:1.5px solid #93c5fd;padding:.4rem .6rem;font-size:1rem;color:#1e40af;background:#fff;font-family:inherit}
+  input[type=text]{width:100%;box-sizing:border-box}
+  input.blank{width:200px;max-width:100%;margin:.15rem .25rem}
+  textarea{width:100%;box-sizing:border-box;resize:vertical}
+  select{max-width:100%}
+  .legend{background:#0003;border-radius:8px;padding:.6rem 1rem;margin-bottom:1rem;font-size:.95rem}
+  .fb{margin-top:.4rem;font-size:.9rem;color:#fde68a;white-space:pre-line}
+  .btn{display:inline-block;margin:.4rem;background:#2563eb;color:#f9fafb;font-size:1.1rem;font-weight:700;border:2px solid #93c5fd;border-radius:8px;padding:.6rem 1.6rem;cursor:pointer;box-shadow:0 4px 12px rgb(0 0 0/.3)}
+  .btn:hover{background:#1e3a8a}
+  .center{text-align:center}
+  #result{display:none;background:#2563ebdd;border-radius:12px;padding:1.5rem;margin:1rem 0 2rem;text-align:center;box-shadow:0 4px 16px rgb(0 0 0/.5)}
+  #result table{margin:1rem auto;border-collapse:collapse;min-width:70%}
+  #result td,#result th{border:1px solid #93c5fd;padding:.35rem .8rem}
+  .big{font-size:1.5rem;font-weight:800}
+  .g-fail{color:#fca5a5}.g-pass{color:#86efac}.g-good{color:#fde047}.g-vg{color:#bef264}.g-ex{color:#4ade80}
+  .bw{background:#0004;border-radius:6px;height:14px;overflow:hidden}.bw i{display:block;height:100%}
+  .ur{display:grid;grid-template-columns:1fr 2fr 3.2rem;gap:.6rem;align-items:center;text-align:left;margin:.35rem 0;font-size:.9rem}
+  footer{text-align:center;padding:1rem 1rem 2rem;color:#e0e7ff;font-size:.9rem;line-height:1.8}
+  footer b{color:#fff}
+  .hide-ok .q.ok{display:none}
+  @media(max-width:600px){main{margin:.5rem;padding:1rem}.btn{width:90%}}
+  @media print{#bar,.btn{display:none}body{background:#fff;color:#000}main{background:#fff;color:#000}}
 </style>
-<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+</head>
 <body>
-<div class="container">
-  <h1>Comprehensive Immunology &amp; Microbiology Test</h1>
-  <p><strong>Instructions:</strong> Complete all 100 questions in 20 minutes. Your final score and status will be shown after submission.<br>
-  Score &lt;60 = FAIL, ≥60 = PASS, &gt;80 = VERY GOOD, &gt;90 = EXCELLENT.</p>
-  <div id="timer">Time left: <span id="time">20:00</span></div>
+<div id="bar">⏱ Time Remaining: <span id="timer">90:00</span> &nbsp;|&nbsp; ✍ Answered: <span id="prog">0</span></div>
+<main>
+  <h1>Microbiology &amp; Infection Control<br>Comprehensive Exam Bank</h1>
+  <p class="sub" id="meta"></p>
+  <p class="small">Past exam bank + Last year's exam (Higher Technical Health Institute, Alexandria – Term 1, 2025-2026)</p>
+  <p class="small">Copyright © 2026 and Prepared by Dr. Tamer A. Addissouky, PhD, MLS ASCP</p>
+  <details class="legend" open><summary><b>Exam Specifications &amp; Instructions</b></summary>
+    <ul style="margin:.5rem 0 0;padding-left:1.2rem;line-height:1.7">
+      <li><b>Blueprint (100 marks):</b> MCQ 25 · Clinical Scenarios 10 · True/False 15 · Match 10 · Scientific Terms 10 · Fill in the Blanks 15 · Short Notes 15.</li>
+      <li>Covers all 13 units: microorganisms, chain of infection, immunity, normal flora, HAI, specimens, antimicrobials, hospital environment &amp; isolation, hand hygiene, disinfection &amp; sterilization, waste, outbreaks, PPE.</li>
+      <li>Question order and answer-option order are randomized on every attempt. No negative marking.</li>
+      <li>Partial credit is given for multi-part blanks and for short notes (graded by key-concept coverage, with a model answer shown).</li>
+      <li>After submission you get: score by section, performance by unit, rationale for every answer, and a personalised revision list.</li>
+    </ul>
+  </details>
 
-  <form id="testForm" autocomplete="off" spellcheck="false">
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <h2>Candidate Name (Required)</h2>
+    <input type="text" id="uname" placeholder="Full Name">
+    <h2>No:</h2>
+    <input type="text" id="uno" placeholder="Seat / Exam No.">
 
-<!-- MCQs 1-80 -->
-<script>
-const mcqs = [
-  // Unit 1 (Microbiology) - 1 to 30 (selected for MCQs)
-  {
-    q: "1. What is a microorganism?",
-    options: ["A visible organism", "A living organism too small to be seen with naked eye", "A non-living particle", "A plant"],
-    answer: "B"
-  },
-  {
-    q: "2. Microbiology is the study of:",
-    options: ["Plants", "Animals", "Microorganisms", "Minerals"],
-    answer: "C"
-  },
-  {
-    q: "3. Microorganisms can be:",
-    options: ["Only unicellular", "Only multicellular", "Both unicellular and multicellular", "Neither"],
-    answer: "C"
-  },
-  {
-    q: "4. Which of the following is NOT a type of microorganism?",
-    options: ["Bacteria", "Viruses", "Fungi", "Mammals"],
-    answer: "D"
-  },
-  {
-    q: "5. Bacteriology is the study of:",
-    options: ["Viruses", "Bacteria", "Fungi", "Protozoa"],
-    answer: "B"
-  },
-  {
-    q: "6. A single bacterial cell divides into two daughter cells by:",
-    options: ["Mitosis", "Meiosis", "Binary fission", "Budding"],
-    answer: "C"
-  },
-  {
-    q: "7. Which shape corresponds to rod-shaped bacteria?",
-    options: ["Cocci", "Bacilli", "Spirilla", "Vibrio"],
-    answer: "B"
-  },
-  {
-    q: "8. Spherical shaped bacteria are called:",
-    options: ["Bacilli", "Spirilla", "Cocci", "Vibrios"],
-    answer: "C"
-  },
-  {
-    q: "9. Curved shaped bacteria are called:",
-    options: ["Bacilli", "Cocci", "Spirilla", "Rods"],
-    answer: "C"
-  },
-  {
-    q: "10. Anaerobic bacteria:",
-    options: ["Require oxygen for respiration", "Do not require oxygen for respiration", "Cannot survive without oxygen", "Only live in air"],
-    answer: "B"
-  },
-  // Skipping some intermediate for brevity, picking diverse questions from Unit 1 up to 30 MCQs
-  {
-    q: "11. Gram staining differentiates bacteria based on:",
-    options: ["Shape", "Size", "Cell wall chemical and physical properties", "Motility"],
-    answer: "C"
-  },
-  {
-    q: "12. Gram-positive bacteria stain:",
-    options: ["Red/pink", "Purple", "Blue", "Yellow"],
-    answer: "B"
-  },
-  {
-    q: "13. Gram-negative bacteria stain:",
-    options: ["Purple", "Blue", "Pink/red", "Green"],
-    answer: "C"
-  },
-  {
-    q: "14. A characteristic of Gram-positive bacteria is:",
-    options: ["Thin peptidoglycan layer", "Thick peptidoglycan layer", "Outer membrane presence", "Presence of endotoxin (LPS)"],
-    answer: "B"
-  },
-  {
-    q: "15. Which bacteria have an outer membrane containing lipopolysaccharides?",
-    options: ["Gram-positive", "Gram-negative", "Both", "Neither"],
-    answer: "B"
-  },
-  {
-    q: "16. Endotoxin is found in:",
-    options: ["Gram-positive bacteria only", "Gram-negative bacteria only", "All bacteria", "Viruses"],
-    answer: "B"
-  },
-  {
-    q: "17. Endotoxins are part of:",
-    options: ["Peptidoglycan", "Lipopolysaccharide (LPS)", "Ribosomes", "Capsule"],
-    answer: "B"
-  },
-  {
-    q: "18. When Gram-negative bacteria die, they release:",
-    options: ["Exotoxins", "Endotoxins", "Antibiotics", "Spores"],
-    answer: "B"
-  },
-  {
-    q: "19. Which of the following is NOT a symptom caused by endotoxin?",
-    options: ["Fever", "Hypotension", "Septic shock", "Allergy"],
-    answer: "D"
-  },
-  {
-    q: "20. Escherichia coli is an example of:",
-    options: ["Gram-positive bacteria", "Gram-negative bacteria", "Virus", "Fungi"],
-    answer: "B"
-  },
-  {
-    q: "21. Salmonella causes:",
-    options: ["Pneumonia", "Food poisoning and typhoid fever", "Tuberculosis", "Ulcers"],
-    answer: "B"
-  },
-  {
-    q: "22. Yersinia pestis causes:",
-    options: ["Plague", "Cholera", "Tuberculosis", "Influenza"],
-    answer: "A"
-  },
-  {
-    q: "23. Which bacterial structure is responsible for motility?",
-    options: ["Pili", "Capsule", "Flagella", "Ribosome"],
-    answer: "C"
-  },
-  {
-    q: "24. What helps bacteria attach to host surfaces?",
-    options: ["Flagella", "Pili", "Capsule", "Cell wall"],
-    answer: "B"
-  },
-  {
-    q: "25. Bacterial DNA is:",
-    options: ["Linear chromosomes only", "Circular plasmids only", "Both circular plasmids and chromosomal DNA", "Not present"],
-    answer: "C"
-  },
-  {
-    q: "26. Bacterial cells lack:",
-    options: ["Ribosomes", "Cell membrane", "Membrane-bound organelles", "DNA"],
-    answer: "C"
-  },
-  {
-    q: "27. Commensal bacteria:",
-    options: ["Cause disease", "Are harmful", "Help digestion and immune system", "Are viruses"],
-    answer: "C"
-  },
-  {
-    q: "28. Which bacteria cause urinary tract infections?",
-    options: ["Streptococcus pneumoniae", "Escherichia coli", "Salmonella", "Mycobacterium tuberculosis"],
-    answer: "B"
-  },
-  {
-    q: "29. Which of the following is NOT a pathogenicity factor of bacteria?",
-    options: ["Adhesins", "Ribosomes", "Aggressins", "Invasins"],
-    answer: "B"
-  },
-  {
-    q: "30. Viruses contain:",
-    options: ["Both DNA and RNA", "Only DNA or RNA (not both)", "Only proteins", "Only lipids"],
-    answer: "B"
-  },
+    <h2 id="h1"></h2><div id="s1"></div>
+    <h2 id="h7"></h2><div id="s7"></div>
+    <h2 id="h2"></h2><div id="s2"></div>
+    <h2 id="h3"></h2><div class="legend" id="leg"></div><div id="s3"></div>
+    <h2 id="h4"></h2><div id="s4"></div>
+    <h2 id="h5"></h2><div id="s5"></div>
+    <h2 id="h6"></h2><div id="s6"></div>
 
-  // Unit 2 (Chain of Infection) - 31 to 55 (selected MCQs for total 80 MCQs)
-  {
-    q: "31. What is an infectious agent that causes disease called?",
-    options: ["Antibody", "Pathogen", "Vaccine", "Reservoir"],
-    answer: "B"
-  },
-  {
-    q: "32. Which of the following is a pathogen?",
-    options: ["Soil", "Influenza virus", "Water", "Handkerchief"],
-    answer: "B"
-  },
-  {
-    q: "33. The habitat where an infectious agent normally lives and multiplies is called:",
-    options: ["Carrier", "Reservoir", "Vector", "Portal of exit"],
-    answer: "B"
-  },
-  {
-    q: "34. Which of the following is NOT considered a reservoir?",
-    options: ["Humans", "Animals", "Environment", "Antibiotics"],
-    answer: "D"
-  },
-  {
-    q: "35. The reservoir of Clostridium botulinum is:",
-    options: ["Water", "Soil", "Humans", "Animals"],
-    answer: "B"
-  },
-  {
-    q: "36. Diseases transmitted directly from person to person without intermediaries are examples of transmission from:",
-    options: ["Animal reservoirs", "Human reservoirs", "Environmental reservoirs", "Vector-borne transmission"],
-    answer: "B"
-  },
-  {
-    q: "37. A person who carries a pathogen but shows no symptoms is called:",
-    options: ["Symptomatic carrier", "Asymptomatic carrier", "Immune host", "Passive host"],
-    answer: "B"
-  },
-  {
-    q: "38. The term for diseases transmitted from vertebrate animals to humans is:",
-    options: ["Nosocomial infections", "Zoonoses", "Endemic diseases", "Vector-borne diseases"],
-    answer: "B"
-  },
-  {
-    q: "39. The portal of exit for influenza virus is typically the:",
-    options: ["Skin", "Respiratory tract", "Urine", "Blood"],
-    answer: "B"
-  },
-  {
-    q: "40. Which of the following is a direct mode of transmission?",
-    options: ["Airborne", "Droplet spread", "Vector-borne", "Vehicle-borne"],
-    answer: "B"
-  },
-  {
-    q: "41. Droplet nuclei are usually:",
-    options: ["Larger than 10 microns", "Smaller than 5 microns", "Only found in water", "Not airborne"],
-    answer: "B"
-  },
-  {
-    q: "42. The main way to prevent transmission at the portal of exit includes:",
-    options: ["Immunization", "Hand washing", "Medical asepsis", "Isolation of susceptible hosts"],
-    answer: "C"
-  },
-  {
-    q: "43. The fecal-oral route involves the portal of exit and entry through:",
-    options: ["Respiratory tract and skin", "Mouth and feces", "Blood and urine", "Skin and mucous membranes"],
-    answer: "B"
-  },
-  {
-    q: "44. Which of the following is NOT a mode of indirect transmission?",
-    options: ["Airborne", "Vehicle-borne", "Direct contact", "Vector-borne"],
-    answer: "C"
-  },
-  {
-    q: "45. Which is NOT an example of a vector?",
-    options: ["Mosquito", "Flea", "Tick", "Handkerchief"],
-    answer: "D"
-  },
-  {
-    q: "46. The disease eradicated by targeting humans as the only reservoir is:",
-    options: ["Influenza", "Smallpox", "Rabies", "Tuberculosis"],
-    answer: "B"
-  },
-  {
-    q: "47. Hookworm is transmitted primarily by:",
-    options: ["Airborne transmission", "Direct contact with contaminated soil", "Vector-borne transmission", "Droplet spread"],
-    answer: "B"
-  },
-  {
-    q: "48. Chronic carriers:",
-    options: ["Always show symptoms", "Harbors pathogens for months or years", "Cannot transmit disease", "Are immune hosts"],
-    answer: "B"
-  },
-  {
-    q: "49. The best method to prevent vector-borne transmission is:",
-    options: ["Hand washing", "Insect control", "Isolation", "Medical asepsis"],
-    answer: "B"
-  },
-  {
-    q: "50. The portal of entry must provide access to:",
-    options: ["Blood only", "Tissues where the pathogen multiplies or toxin acts", "Only mucous membranes", "The environment"],
-    answer: "B"
-  },
-  {
-    q: "51. Human immunodeficiency virus (HIV) typically enters the body through:",
-    options: ["Respiratory tract", "Blood and mucous membranes", "Skin intact", "Urine"],
-    answer: "B"
-  },
-  {
-    q: "52. Which of the following is NOT part of the chain of infection?",
-    options: ["Infectious agent", "Reservoir", "Immune system", "Susceptible host"],
-    answer: "C"
-  },
-  {
-    q: "53. A fomite is:",
-    options: ["An inanimate object that can carry pathogens", "A type of vector", "A human reservoir", "A type of bacteria"],
-    answer: "A"
-  },
-  {
-    q: "54. Which of the following diseases is transmitted by fleas?",
-    options: ["Malaria", "Plague", "Tuberculosis", "Influenza"],
-    answer: "B"
-  },
-  {
-    q: "55. Which pathogen typically exits the host through urine?",
-    options: ["Influenza virus", "Schistosomes", "Cholera vibrios", "Sarcoptes scabiei"],
-    answer: "B"
-  },
+    <div class="center"><button class="btn" id="sub">Submit Test ✔</button></div>
+  </form>
 
-  // Unit 3 (Innate and Acquired Immunity) - 56 to 80 (to complete 80 MCQs)
-  {
-    q: "56. What is the primary function of immunity?",
-    options: ["To promote growth", "To resist or eliminate harmful foreign materials and abnormal cells", "To increase body temperature", "To digest food"],
-    answer: "B"
-  },
-  {
-    q: "57. Innate immunity is:",
-    options: ["Developed after vaccination", "Present naturally without prior sensitization", "Specific to one pathogen", "Delayed response"],
-    answer: "B"
-  },
-  {
-    q: "58. Acquired immunity is characterized by:",
-    options: ["Immediate response", "Lack of memory", "Specificity and immunological memory", "Non-specific defense"],
-    answer: "C"
-  },
-  {
-    q: "59. Which system is a functional system, not an organ system?",
-    options: ["Nervous system", "Immune system", "Circulatory system", "Respiratory system"],
-    answer: "B"
-  },
-  {
-    q: "60. The first line of defense in immunity is:",
-    options: ["Adaptive immunity", "Innate immunity", "Humoral immunity", "Cell-mediated immunity"],
-    answer: "B"
-  },
-  {
-    q: "61. Innate immunity response time is approximately:",
-    options: ["Days", "Weeks", "0-4 hours", "1 month"],
-    answer: "C"
-  },
-  {
-    q: "62. Innate immunity is generally:",
-    options: ["Specific", "Non-specific", "Adaptive", "Slow"],
-    answer: "B"
-  },
-  {
-    q: "63. Which of the following is NOT a characteristic of innate immunity?",
-    options: ["Immediate response", "Memory formation", "Present at birth", "Non-specific"],
-    answer: "B"
-  },
-  {
-    q: "64. Physical barriers of innate immunity include:",
-    options: ["Skin and mucous membranes", "Antibodies", "T cells", "Memory cells"],
-    answer: "A"
-  },
-  {
-    q: "65. Which mechanical barrier helps trap pathogens in the respiratory tract?",
-    options: ["Hair", "Cilia", "Sweat glands", "Saliva"],
-    answer: "B"
-  },
-  {
-    q: "66. Chemical barriers in innate immunity include:",
-    options: ["Enzymes and acid", "Blood cells", "T cells", "B cells"],
-    answer: "A"
-  },
-  {
-    q: "67. Which fluid helps wash away pathogens from urinary organs?",
-    options: ["Tears", "Sweat", "Urine", "Blood"],
-    answer: "C"
-  },
-  {
-    q: "68. Normal flora competes with pathogens by:",
-    options: ["Producing antibodies", "Consuming nutrients and space", "Killing host cells", "Producing toxins"],
-    answer: "B"
-  },
-  {
-    q: "69. The skin acts as a:",
-    options: ["Chemical barrier only", "Mechanical barrier only", "Both mechanical and chemical barrier", "No barrier"],
-    answer: "C"
-  },
-  {
-    q: "70. Which of the following is part of the normal flora?",
-    options: ["Pathogenic bacteria", "Commensal bacteria", "Viruses", "Parasites"],
-    answer: "B"
-  },
-  {
-    q: "71. Neutrophils are:",
-    options: ["Red blood cells", "Most abundant white blood cells and phagocytes", "Antibody producers", "Memory cells"],
-    answer: "B"
-  },
-  {
-    q: "72. Macrophages primarily:",
-    options: ["Attack pathogens in blood", "Phagocytize microbes in tissues", "Produce antibodies", "Activate B cells"],
-    answer: "B"
-  },
-  {
-    q: "73. Cytokines are:",
-    options: ["Large molecules that digest bacteria", "Small proteins secreted by immune cells that regulate immune responses", "Immune cells", "Bacterial toxins"],
-    answer: "B"
-  },
-  {
-    q: "74. Which response is the first reaction to infection or injury?",
-    options: ["Antibody production", "Inflammatory response", "Memory cell activation", "Complement activation"],
-    answer: "B"
-  },
-  {
-    q: "75. Natural killer (NK) cells:",
-    options: ["Produce antibodies", "Kill virus-infected and cancer cells", "Activates B cells", "Digest food"],
-    answer: "B"
-  },
-  {
-    q: "76. The complement system is:",
-    options: ["A group of plasma proteins that enhance phagocytosis and lyse pathogens", "Antibody molecules", "Phagocytic cells", "T cells"],
-    answer: "A"
-  },
-  {
-    q: "77. Complement proteins are numbered from:",
-    options: ["C1 to C5", "C1 to C9", "C10 to C20", "C100 to C200"],
-    answer: "B"
-  },
-  {
-    q: "78. Complement system functions include:",
-    options: ["Direct killing of pathogens", "Coating pathogens to enhance phagocytosis", "Activating inflammatory cells", "All of the above"],
-    answer: "D"
-  },
-  {
-    q: "79. Acquired immunity develops:",
-    options: ["At birth", "After exposure to specific pathogens", "Without antigen exposure", "Only in the elderly"],
-    answer: "B"
-  },
-  {
-    q: "80. Acquired immunity is known for:",
-    options: ["Non-specific response", "Immunological memory", "Immediate response", "No memory"],
-    answer: "B"
-  }
-];
-
-// Fill in the blanks 81-85 (from mixed units)
-const fillBlanks = [
-  {q: "81. Immunity is the body’s ability to resist or eliminate __________ foreign materials or abnormal cells.", answer: "potentially harmful"},
-  {q: "82. An infectious agent that causes disease is called a __________.", answer: "pathogen"},
-  {q: "83. The place where an infectious agent normally lives and multiplies is called the __________.", answer: "reservoir"},
-  {q: "84. Innate immunity responds __________ within 0-4 hours of exposure to a pathogen.", answer: "immediately"},
-  {q: "85. Antibodies are proteins also known as __________.", answer: "immunoglobulins"}
-];
-
-// True or False 86-90 (from mixed units)
-const trueFalse = [
-  {q:"86. Innate immunity is the body's first line of defense and is present in all individuals at all times.", answer:"true"},
-  {q:"87. Airborne transmission involves large droplets that fall quickly to the ground.", answer:"false"},
-  {q:"88. The complement system consists of proteins that enhance phagocytosis and can directly lyse pathogens.", answer:"true"},
-  {q:"89. Vaccination works based on the principle of acquired immunity and immunological memory.", answer:"true"},
-  {q:"90. Adaptive immunity response is immediate, like innate immunity.", answer:"false"}
-];
-
-// Identify Items 91-95 (mixed units)
-const identifyItems = [
-  {q:"91. Identify the immune cells responsible for producing antibodies.", answer:"B lymphocytes"},
-  {q:"92. Name the reservoir for brucellosis.", answer:"Cows and pigs"},
-  {q:"93. Identify the portal of exit for influenza virus.", answer:"Respiratory tract"},
-  {q:"94. Identify the term for white blood cells that 'eat' pathogens.", answer:"Phagocytes"},
-  {q:"95. Identify the type of immunity that adapts and creates immunological memory.", answer:"Acquired immunity"}
-];
-
-// Match-Type 96-100 (one full match question)
-const matchPairs = [
-  {q:"96. Match the following:", pairs: [
-    {a:"1. Innate immunity", b:"A. Immediate, nonspecific defense"},
-    {a:"2. Acquired immunity", b:"B. Produces immunological memory"},
-    {a:"3. Neutrophils", b:"C. Most abundant phagocytic white cells"},
-    {a:"4. Natural killer cells", b:"D. Kill virus-infected or cancer cells"},
-    {a:"5. Complement", b:"E. Plasma proteins aiding pathogen destruction"}
-  ]}
-];
-</script>
-
-<div id="mcq-container"></div>
-
-<h2>Fill in the Blanks (81-85)</h2>
-<div id="fill-container"></div>
-
-<h2>True or False (86-90)</h2>
-<div id="tf-container"></div>
-
-<h2>Identify Items (91-95)</h2>
-<div id="id-container"></div>
-
-<h2>Match the Columns (96-100)</h2>
-<div id="match-container"></div>
-
-<label for="submitName">Enter your full name:</label>
-<input type="text" id="submitName" name="submitName" placeholder="Your full name" required="">
-
-<button type="submit" class="btn-submit">Submit Test</button>
-</form>
-
-<div id="result"></div>
-</div>
-
+  <div id="result"></div>
+</main>
 <footer>
-  © 2025 Prepared by Dr. Tamer A. Addissouky, PhD, MLS ASCP
+  © 2026 Prepared by <b>Dr. Tamer A. Addissouky, PhD, MLS ASCP</b><br>
+  All rights reserved. No part of this material may be copied, redistributed or used commercially without written permission.
 </footer>
 
 <script>
-const mcqContainer = document.getElementById("mcq-container");
-function createMCQ(qObj, idx) {
-  const qNum = idx + 1;
-  let html = `<div class="question"><p><b>${qObj.q}</b></p>`;
-  const opts = ['A','B','C','D'];
-  for(let i=0; i<qObj.options.length; i++) {
-    html += `<label><input type="radio" name="q${qNum}" value="${opts[i]}" required> ${opts[i]}) ${qObj.options[i]}</label>`;
+(()=>{
+/* ---------- DATA ---------- */
+// [question, options, correctIndex, note]
+const MCQ0=[
+["Which of the following microorganisms is not considered a living organism?",["Bacteria","Fungi","Viruses","Protozoa"],2,"Viruses replicate only inside a living host cell."],
+["Which bacterial factor is responsible for active invasion of host cells?",["Adhesins","Invasins","Impedins","Modulins"],1,"Adhesins are for attachment only."],
+["A foetus in utero has:",["Complete resident flora","Limited flora from the placenta","No normal flora","Transient flora only"],2],
+["Bacterial interference means:",["Killing viruses","Competing with pathogens for nutrients and receptors","Blocking immune cells","Enhancing pathogen growth"],1,"It is an ADVANTAGE of normal flora."],
+["Which carrier type continues to harbour a pathogen for months or years after initial infection?",["Passive","Convalescent","Incubatory","Chronic"],3,"e.g. Hepatitis B, Typhoid."],
+["Which organism exits the host via the skin?",["Mycobacterium tuberculosis","V. cholerae","Schistosomes","Scabies"],3,"TB: respiratory; cholera: stool; Schistosomes: urine."],
+["Which sterilization method depends on heat and moisture?",["Chemical","Radiation","Dry oven","Autoclave"],3],
+["The main mechanism of action of trimethoprim is:",["Inhibition of protein synthesis","Inhibition of cell wall synthesis","Inhibition of folic acid synthesis","Inhibition of cell membrane function"],2,"Aminoglycosides inhibit protein synthesis."],
+["All following are exogenous sources of hospital acquired infection (HAI) EXCEPT:",["Healthcare workers","Patient's own flora","Environment","Medical devices"],1,"The patient's own flora is an ENDOGENOUS source."],
+["Clean non-sterile gloves can be worn before:",["Insertion of central venous catheter","Insertion of Foley's catheter","Phlebotomy","Insertion of indwelling catheter"],2,"Catheter insertion needs sterile gloves."],
+["The main purpose of healthcare waste management is to:",["Reduce hospital costs only","Maintain a coordinated overall appearance","Prevent disease transmission and environmental contamination","Improve staff comfort only"],2],
+["Antibodies are produced by:",["NK cells","B lymphocytes","T lymphocytes","Macrophages"],1],
+["Which specimen should NOT be refrigerated?",["Sputum","Tissue","CSF","Stool"],2,"Blood culture and CSF go to the lab immediately."],
+["The outbreak is declared over when:",["One patient recovers","Staff feel it is safe","No new cases & incubation period has elapsed","Media reports it"],2],
+["Adaptive immunity is characterized by:",["Acting immediately","Having immunological memory","Being non-specific","Not requiring sensitization"],1],
+["Agents are:",["Bacteria","Parasites","Viruses","All of them"],3],
+["Reservoirs are:",["Human","Animal","Environment","All of them"],3],
+["One of the zoonotic diseases is:",["Influenza","Typhoid","Plague","Hepatitis A"],2],
+["Droplet transmission is:",["Contact transmission","Inhalation transmission","Blood borne transmission","Arthropod transmission"],0,"In this curriculum droplet is classed under contact transmission."],
+["A carrier is one who:",["Carries the disease with no symptoms","Has symptoms","Did not carry the disease","None of them"],0],
+["Malaria is transmitted by:",["Arthropods","Contact","Food and water","Blood"],0],
+["The most common HAI is:",["Surgical site infection","Respiratory tract infection","Urinary tract infection","None of them"],2],
+["Normal flora inhabit:",["Skin","Mucous membranes","Both of them","None of them"],2],
+["Sources of nosocomial infection are:",["Exogenous","Endogenous","Both of them","None of them"],2],
+["For autoclave sterilization of unwrapped instruments at 121 °C we leave them for:",["20 minutes","30 minutes","3 minutes","None of them"],2,"University model answer = 3 minutes. (Scientific note: 3 min is the classic figure at 134 °C; at 121 °C the cycle is ~15–20 min.)"],
+["Bacilli are bacteria that are:",["Spherical shaped","Curved shaped","Rod shaped","Wavy shaped"],2],
+["The organelle responsible for protein synthesis in bacteria is:",["Cell wall","Cell membrane","Ribosome","Flagella"],2],
+["Zoonotic disease is an infection transmissible from:",["Animals to man","Animals to animals","Man to animals","Man to man"],0],
+["Colour of the radioactive waste container is:",["Yellow","Blue","Red","Black"],0,"Per curriculum: yellow = radioactive/cytotoxic, blue = pharmaceutical, red = infectious."],
+["Carriers who can transmit the infectious agent during the incubation period are called:",["Healthy","Incubatory","Convalescent","Chronic"],1],
+["Surgical masks are used to protect from organisms transmitted by:",["Blood","Airborne","Droplet","Contact"],2],
+["Glutaraldehyde will destroy spores if left in contact for:",["10 minutes","20 minutes","1 hour","3 hours"],3],
+["The most common type of nosocomial infection is:",["Pneumonia","Bacteremia","Surgical site infection","Urinary infection"],3],
+["All the following diseases are transmitted from person to person without intermediaries EXCEPT:",["Measles","Mumps","Plague","Smallpox"],2,"Plague comes from rodents (zoonotic)."],
+["All the following samples can be refrigerated before culture EXCEPT:",["Stool","Sputum","Urine","Blood"],3],
+["All the following samples can be refrigerated before culture EXCEPT:",["Stool","Sputum","Urine","CSF"],3],
+["Gram-positive bacteria appear under the microscope in which colour?",["Pink","Purple","Blue","Black"],1],
+["Gram-negative bacteria appear under the microscope in which colour?",["Pink","Purple","Blue","Black"],0],
+["The immune system includes:",["Innate immunity","Adaptive immunity","Both a & b","None of them"],2],
+["A gown should be changed in which situation?",["Between different patients","Between procedures on the same patient if contaminated","If damaged","All the above"],3],
+["Gloves should be changed in which situation?",["Between different patients","Between procedures on the same patient if contaminated","If damaged","All the above"],3],
+["Cocci are bacteria that are:",["Spherical shaped","Curved shaped","Rod shaped","Wavy shaped"],0],
+["The organelle responsible for motility (movement) in bacteria is:",["Pili","Plasmid","Ribosome","Flagella"],3],
+["Semi-critical devices of patient care equipment come in contact with:",["Mucous membrane","Blood","Intact skin","Sterile area of body"],0],
+["Colour of the chemotherapy waste container is:",["Yellow","Blue","Red","Black"],0],
+["Carriers who have recovered from their illness but remain capable of transmitting infection are called:",["Healthy","Incubatory","Convalescent","Chronic"],2],
+["High efficiency masks (FFP3) protect from organisms transmitted by:",["Blood","Airborne","Droplet","Contact"],1],
+["Disinfection by glutaraldehyde is achieved after a contact time of:",["10 minutes","20 minutes","1 hour","3 hours"],1,"20 min = disinfection; 3 hours = sterilization (spores)."],
+["Endogenous sources of nosocomial infection are caused by:",["Other patients","Healthcare workers","Contaminated medical devices","Patient's normal flora"],3],
+["The process by which bacteria multiply and divide into 2 new cells is:",["Binary fission","Mitosis","Lytic cycle","Lysogenic cycle"],0],
+["Types of normal flora are:",["Resident","Transient","Both a & b","None of them"],2],
+["All the following are zoonotic diseases EXCEPT:",["Brucellosis","Anthrax","Plague","Smallpox"],3,"Smallpox spreads human to human."],
+["All of the following are chemical barriers of the natural immune system EXCEPT:",["Tears","Sweat","Skin","Gastric acid"],2,"Skin is a physical barrier."]
+];
+// [statement, true?, note]
+const TF0=[
+["Portal of exit usually corresponds to the site where the pathogen is localized.",1],
+["Normal flora never causes a disease.",0,"It can cause disease when immunity is lowered or when introduced to other tissues."],
+["Bacteria grow in size not in number.",0,"They grow in number (binary fission), not in size."],
+["Viruses and parasites are considered members of the normal flora.",0,"They are not commensals."],
+["Remove urinary catheter when it is no longer needed.",1],
+["Viruses can't replicate on their own and depend on the machinery of the host cell.",1],
+["Maximizing good hand hygiene helps in control and prevention of drug resistance.",1],
+["Autoclave is an example of sterilization by moist heat.",1],
+["Anaerobic bacteria do not require oxygen for respiration.",1],
+["Blood culture can be refrigerated overnight if not reaching the lab the same day.",0,"Blood cultures go directly to incubation."],
+["Needle and syringe must be discarded as one unit.",1],
+["Gowns should be changed between patients.",1],
+["Airborne transmission refers to spray with relatively large, short-range aerosols produced by sneezing, coughing, or even talking.",0,"That describes DROPLET. Airborne = suspended particles < 5 microns."],
+["Outbreak is over when there are no new cases and the incubation period for new cases of the causative organism has elapsed.",1],
+["Adaptive immunity is non-specific.",0,"Adaptive immunity is specific and has memory."],
+["Immune system is a functional system, not an organ system.",1],
+["Bacterial interference is one of the disadvantages of normal flora.",0,"It is an advantage: prevents pathogen colonization."],
+["Bacteria grow in number not in size.",1],
+["Fetus is free of microorganisms.",1],
+["Changing urinary catheters at fixed intervals is recommended.",0,"Change only if clinically indicated (infection, obstruction)."],
+["Viruses are obligatory intracellular parasites.",1],
+["Hand hygiene is the single most important and effective procedure to prevent spread of hospital acquired infection.",1],
+["Admissions, transfers and discharge during the outbreak must be restricted or stopped.",1],
+["Anaerobic bacteria require oxygen for respiration.",0],
+["CSF sample can be refrigerated overnight if not reaching the lab the same day.",0,"CSF must be sent to the lab immediately."],
+["Collection of waste must be at the point of generation.",1],
+["Gloves should not be changed between patients.",0,"Gloves MUST be changed between patients."],
+["Effective cleaning is essential before disinfection or sterilization.",1],
+["Insects can transmit infectious agents through mechanical or biological ways.",1],
+["Innate immunity is specific.",0,"Innate immunity is non-specific."],
+["Acute clinical case is a reservoir.",1],
+["Intermittent carriers periodically shed the organism.",1],
+["Zoonotic diseases cannot be transmitted to humans.",0,"Zoonoses ARE transmitted from animals to humans."],
+["Droplet is small piece of mucous.",1,"(Model answer) Droplets are relatively large, short-range particles."],
+["Resident flora lives in the superficial part of the skin.",0,"Resident = deeper layers; transient = superficial."],
+["Bacteria are eukaryotic.",0,"Bacteria are prokaryotic."],
+["Exogenous HAI comes from the patient's own flora.",0,"That is ENDOGENOUS. Exogenous = external sources."],
+["Safe injection and aseptic technique are among the standard precautions.",1],
+["Needles and sharp equipment are disposed of in red bags.",0,"Sharps go in a sharps container."],
+["Plasmids in bacteria carry genetic information.",1],
+["Normal flora always causes disease when immunity is normal.",0,"It causes disease when immunity is lowered."],
+["Airborne transmission involves particles that can remain suspended in the air.",1],
+["Glutaraldehyde can destroy bacterial spores if kept in contact for 20 minutes.",0,"20 min = disinfection; spores need 3 hours."],
+["Aminoglycosides inhibit bacterial protein synthesis.",1],
+["Infections that appear after discharge and relate to the reason of hospitalization are considered nosocomial infections.",0,"Nosocomial infection is NOT related to the reason for admission."],
+["Hand hygiene should be performed before and after wearing gloves.",1],
+["Yellow bags are used for infectious waste.",0,"Per curriculum infectious waste = red; yellow = radioactive/cytotoxic."],
+["Complement has a role in innate immunity.",1],
+["Specimens should be collected after starting antibiotic therapy, not before.",0,"Collect BEFORE antibiotics whenever possible."]
+];
+// Match
+const MOPT=["≥ 2 people have similar symptoms in the same area","Adaptive immunity","Gram-positive bacteria","Kills the bacteria","Biohazard container of pharmaceutical waste"];
+const MT0=[["T lymphocytes",1],["Bactericidal",3],["Suspected outbreak",0],["Purple",2],["Blue",4]];
+// Terms: [definition, [accepted]]
+const TERM=[
+["Living organism too small to be seen with the naked eye but visible under a microscope.",["microorganism","microbe"]],
+["Any substance, natural, semisynthetic or synthetic, that kills or inhibits the growth of microorganisms but causes little or no damage to the host.",["antimicrobial"]],
+["Destruction of all pathogenic microorganisms on inanimate objects, except bacterial spores.",["disinfection"]],
+["An unusual or unexpected increase of cases of a known nosocomial infection or the emergence of cases of a new infection.",["outbreak"]],
+["The habitat in which the infectious agent normally lives, grows and multiplies.",["reservoir"]],
+["Infection not present at the time of admission to hospital, but may appear after discharge.",["nosocomial","hospital acquired","hai"]],
+["Population of microorganisms that inhabit the skin and mucous membranes of healthy normal persons.",["normal flora","normal microbiota"]],
+["Complete destruction of all pathogenic microorganisms, including bacterial spores.",["sterilization","sterilisation"]],
+["The ability of microorganisms to resist the effects of antimicrobial drugs.",["antimicrobial resistance","antibiotic resistance","drug resistance"]],
+["Person shows no recognizable signs or symptoms of a disease but is capable of spreading it to others.",["carrier"]]
+];
+// Fill: [text with ___, [[accepted per blank]], unordered?]
+const FILL=[
+["Types of isolation include ___ and ___.",[["protective"],["source"]],1],
+["Two arms of adaptive immunity are ___ (B lymphocytes) and ___ (T lymphocytes).",[["humoral"],["cell mediated","cellular"]],0],
+["Bacterial cells are surrounded by two protective coverings: an outer ___ and an inner ___.",[["cell wall"],["cell membrane","plasma membrane"]],0],
+["Types of normal flora include ___ flora and ___ flora.",[["resident"],["transient"]],1],
+["Source isolation is directed to ___ patients to minimize transmission of infection to other patients.",[["infect"]],0],
+["___ is the organ of motility in bacteria, while ___ help bacteria attach to host surfaces.",[["flagell"],["pili","pilus","fimbria"]],0],
+["Protective isolation protects ___ patients, while source isolation protects ___ from the infected patient.",[["immunocompromised","immune compromised","immunosuppressed","low immunity","weak immunity"],["staff","other","healthcare","health care"]],0],
+["The bacterial surface is covered by ___ for movement and ___ for attachment to host cells, while ___ is responsible for protein synthesis.",[["flagell"],["pili","pilus","fimbria"],["ribosome"]],0],
+["List 3 times when gloves should be changed: (1) ___ (2) ___ (3) ___",[["between","different patient"],["procedure","contaminat","same patient"],["punctur","damag","torn"]],1]
+];
+// Notes: [title, model answer, keywords (a|b = alternatives)]
+const NOTES=[
+["Agent","An infectious agent is a pathogen that causes disease in the host: Bacteria (MRSA, E. coli), Viruses (influenza, HIV), Fungi (Candida, Aspergillus), Protozoa (malaria parasite, Giardia).",["pathogen","bacteria","virus","fung","protozoa|parasite"]],
+["Reservoir","The habitat where the infectious agent normally lives, grows and multiplies. Types: Human (cases/carriers), Animal (zoonoses, e.g. plague from rodents), Environmental (soil, water, plants).",["habitat","human","animal","environment|soil|water"]],
+["Portal of Entry","The manner in which a pathogen enters a susceptible host, giving access to tissue where it can multiply: respiratory tract (influenza, TB), GIT (fecal-oral), skin & mucous membranes (syphilis, hookworm), blood (HBV, HIV).",["susceptible host|enter","respiratory","gastro|fecal|digestive","skin|mucous","blood"]],
+["Types of Human Reservoir","Cases (symptomatic: acute or chronic) and carriers (infected without symptoms but able to transmit).",["case|symptomatic","carrier","asymptomatic|no symptoms","acute|chronic"]],
+["Types of Carriers","Asymptomatic/passive/healthy; Incubatory (during incubation period); Convalescent (recovered but still transmit); Chronic (months/years, e.g. HBV, typhoid); Intermittent (shed periodically).",["asymptomatic|passive|healthy","incubatory","convalescent","chronic","intermittent"]],
+["Zoonotic Diseases","Infectious diseases transmissible under natural conditions from vertebrate animals to humans: Brucellosis (cows, pigs), Anthrax (sheep), Plague (rodents), Rabies (dogs, bats), Trichinellosis (swine), Tularemia (rabbits).",["animal","human","brucellosis","anthrax","plague","rabies"]],
+["Adaptive Immunity","Specific immunity where the immune system adapts to the pathogen. Has immunological memory, delayed response (days), basis of vaccination. Two arms: humoral (B lymphocytes, antibodies) and cell-mediated (T lymphocytes).",["specific","memory","delay|days","vaccin","humoral|b lymph","cell mediated|t lymph"]],
+["Types of Wastes","Infectious, pathological, sharps, chemical, pharmaceutical, cytotoxic, radioactive, and general non-hazardous waste.",["infectious","patholog","sharps","chemical","pharmaceutical","cytotoxic","radioactive","general|non hazardous"]],
+["Methods of Sterilization","Steam (autoclave, moist heat 121–134 °C, most common); dry heat (hot-air oven); ethylene oxide gas; hydrogen peroxide gas plasma; formaldehyde; chemical sterilants (glutaraldehyde ≥ 3 hours).",["autoclave|steam","dry heat|hot air","ethylene","plasma|hydrogen peroxide","formaldehyde","glutaraldehyde"]],
+["Types of Urinary Catheter","Indwelling (Foley) with inflated balloon; Intermittent (temporary); External/condom (males only, non-invasive); Suprapubic (through abdominal wall directly into the bladder).",["indwelling|foley","intermittent","external|condom","suprapubic"]]
+];
+// Clinical scenarios (application level): [stem, options, correct, rationale]
+const CASE0=[
+["A patient admitted with a fractured femur develops a urinary tract infection on day 5, after a Foley catheter was inserted. This infection is best classified as:",["Community-acquired infection","Hospital-acquired (nosocomial) infection","Zoonotic infection","Infection of the reason for admission"],1,"It was absent at admission and unrelated to the reason for admission; UTI is also the most common HAI."],
+["A nurse will draw blood from a patient who is not in isolation. The correct sequence is:",["Hand hygiene → clean non-sterile gloves → draw blood → remove gloves → hand hygiene","Gloves only; hand hygiene is unnecessary","Sterile gloves, then skip hand hygiene afterwards","Use the same gloves for the next patient"],0,"Gloves never replace hand hygiene, and they are changed between patients. Phlebotomy needs clean non-sterile gloves."],
+["A CSF sample is stored in a refrigerator for 6 hours before reaching the lab. Why is this a problem?",["Fastidious organisms (e.g. meningococci) may die in the cold, giving a false-negative culture","Cold promotes growth of normal flora","CSF must be frozen","There is no problem"],0,"CSF and blood cultures are never refrigerated; they go to the lab immediately."],
+["Two patients on the same ward develop similar diarrhoea within 48 hours. The first action of the infection control team is to:",["Declare the outbreak over","Treat it as a suspected outbreak: confirm cases and start investigation and control measures","Discharge both patients","Wait for a third case"],1,"Suspected outbreak = two or more people with similar symptoms in the same place."],
+["Where should waste from chemotherapy infusion be discarded (per this curriculum)?",["Red infectious bag","Yellow container (cytotoxic waste)","General waste bin","Sharps box only"],1,"Yellow = radioactive / cytotoxic; blue = pharmaceutical; red = infectious."],
+["A patient after bone-marrow transplantation with severe neutropenia needs which isolation?",["Source isolation","Protective isolation","No isolation","Airborne isolation only"],1,"Protective isolation protects immunocompromised patients from others."],
+["A patient is suspected of pulmonary tuberculosis. Which respiratory protection should staff wear?",["Surgical mask","FFP3 (high-efficiency) respirator","Cloth mask","None"],1,"TB is airborne; surgical masks protect only against droplets."],
+["A health worker applies alcohol rub to visibly soiled hands. This is:",["Correct","Incorrect: visibly soiled hands need soap and water","Correct only with gloves","Incorrect: chlorhexidine is mandatory"],1,"Alcohol (70–90%) is used when hands are not visibly dirty."],
+["A reusable endoscope touching mucous membranes is classified as:",["Non-critical: cleaning only","Semi-critical: cleaning then at least high-level disinfection","Critical: steam only","Needs no processing"],1,"Semi-critical items contact mucous membranes; cleaning must precede disinfection."],
+["A person without symptoms is found to shed Salmonella Typhi for more than a year. This person is a:",["Incubatory carrier","Convalescent carrier","Chronic carrier","Intermittent carrier"],2,"Chronic carriers harbour the pathogen for months or years (e.g. typhoid, hepatitis B)."]
+];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const FIX=/all of|none of|both|all the above|a & b/i;
+const shopt=m=>{if(m[1].some(o=>FIX.test(o)))return m;const c=m[1][m[2]],o=sh(m[1].slice());return [m[0],o,o.indexOf(c),m[3]]};
+const MCQ=sh(MCQ0.map(shopt)),CASE=sh(CASE0.map(shopt)),TF=sh(TF0.slice()),MT=sh(MT0.slice());
+const W={mcq:25,cs:10,tf:15,mt:10,term:10,fill:15,note:15};
+const SEC=[["mcq","Multiple Choice"],["cs","Clinical Scenarios"],["tf","True / False"],["mt","Match"],["term","Scientific Terms"],["fill","Fill in the Blanks / List"],["note","Short Notes"]];
+
+/* ---------- HELPERS ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const norm=s=>(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+const radio=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null};
+const val=n=>{const e=document.getElementsByName(n)[0];return e?e.value:''};
+const L='ABCDE';
+
+/* ---------- RENDER ---------- */
+const total=MCQ.length+TF.length+MT.length+TERM.length+FILL.length+NOTES.length+CASE.length;
+$('#meta').textContent='Total Questions: '+total+' | Total Score: 100 | Time Limit: 90 minutes';
+$('#h1').textContent='Section I: Multiple Choice ('+MCQ.length+' questions – 25 marks)';
+$('#h7').textContent='Section II: Clinical Scenarios – Application Level ('+CASE.length+' questions – 10 marks)';
+$('#h2').textContent='Section III: True or False ('+TF.length+' questions – 15 marks)';
+$('#h3').textContent='Section IV: Match ('+MT.length+' – 10 marks)';
+$('#h4').textContent='Section V: Write the Scientific Term ('+TERM.length+' – 10 marks)';
+$('#h5').textContent='Section VI: Fill in the Blanks / List ('+FILL.length+' – 15 marks)';
+$('#h6').textContent='Section VII: Write Short Notes On ('+NOTES.length+' – 15 marks)';
+
+$('#s1').innerHTML=MCQ.map((m,i)=>'<div class="q" id="m'+i+'"><p>'+(i+1)+'. '+esc(m[0])+'</p>'+m[1].map((o,j)=>'<label><input type="radio" name="m'+i+'" value="'+j+'">'+L[j]+') '+esc(o)+'</label>').join('')+'</div>').join('');
+$('#s7').innerHTML=CASE.map((m,i)=>'<div class="q" id="c'+i+'"><p>'+(i+1)+'. '+esc(m[0])+'</p>'+m[1].map((o,j)=>'<label><input type="radio" name="c'+i+'" value="'+j+'">'+L[j]+') '+esc(o)+'</label>').join('')+'</div>').join('');
+$('#s2').innerHTML=TF.map((t,i)=>'<div class="q" id="t'+i+'"><p>'+(i+1)+'. '+esc(t[0])+'</p><label><input type="radio" name="t'+i+'" value="1">✓ True</label><label><input type="radio" name="t'+i+'" value="0">× False</label></div>').join('');
+$('#leg').innerHTML=MOPT.map((o,j)=>'<b>'+L[j]+'</b>) '+esc(o)).join('<br>');
+$('#s3').innerHTML=MT.map((t,i)=>'<div class="q" id="x'+i+'"><p>'+(i+1)+'. '+esc(t[0])+' &nbsp;→&nbsp; <select name="x'+i+'"><option value="">— choose —</option>'+MOPT.map((o,j)=>'<option value="'+j+'">'+L[j]+'</option>').join('')+'</select></p></div>').join('');
+$('#s4').innerHTML=TERM.map((t,i)=>'<div class="q" id="r'+i+'"><p>'+(i+1)+'. '+esc(t[0])+'</p><input type="text" name="r'+i+'" placeholder="Your answer here"></div>').join('');
+$('#s5').innerHTML=FILL.map((f,i)=>{let k=0;const h=esc(f[0]).replace(/___/g,()=>'<input type="text" class="blank" name="f'+i+'_'+(k++)+'">');return '<div class="q" id="f'+i+'"><p>'+(i+1)+'. '+h+'</p></div>'}).join('');
+$('#s6').innerHTML=NOTES.map((n,i)=>'<div class="q" id="n'+i+'"><p>'+(i+1)+'. '+esc(n[0])+'</p><textarea name="n'+i+'" rows="4" placeholder="Write your note here (definition, types, examples)"></textarea></div>').join('');
+
+/* ---------- TIMER ---------- */
+let left=90*60,done=false;
+const tick=setInterval(()=>{if(left<=0){clearInterval(tick);alert("Time is up! The test will be submitted automatically.");grade(true);return}
+left--;$('#timer').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')},1000);
+
+/* ---------- GRADING ---------- */
+const UN=["Unit 1: Microorganisms","Unit 2: Chain of infection","Unit 3: Immunity","Unit 4: Normal flora","Unit 5: Hospital-acquired infection","Unit 6: Specimen collection","Unit 7: Antimicrobials","Unit 8: Isolation & hospital environment","Unit 9: Hand hygiene","Unit 10: Disinfection & sterilization","Unit 11: Waste management","Unit 12: Outbreaks","Unit 13: PPE (gloves, gowns, masks)"];
+const UR=[/glove|gown|mask|ffp3|ppe/,/waste|sharps|needle|syringe|bags|container/,/outbreak/,/hand hygiene|hand rub/,/steriliz|disinfect|autoclave|glutaraldehyde|semi-critical|cleaning|destruction|endoscope/,/isolation|immunocompromised/,/antimicrobial|trimethoprim|aminoglycoside|bactericidal|resistan/,/refrigerat|specimen|culture|csf|sample/,/nosocomial|\bhai\b|hospital|catheter|endogenous|exogenous|admission/,/immun|antibod|lymphocyte|complement|innate|adaptive|chemical barrier/,/flora|interference|foetus|fetus|resident|transient|inhabit/,/reservoir|agent|carrier|zoonotic|plague|portal|exit|droplet|airborne|malaria|insect|transmi|incubatory|convalescent|chronic|scabies|measles|smallpox|brucell|anthrax|recognizable/];
+const UI=[12,10,11,8,9,7,6,5,4,2,3,1];
+const unit=t=>{t=t.toLowerCase();for(let k=0;k<UR.length;k++)if(UR[k].test(t))return [12,10,11,8,9,7,6,5,4,2,3,1][k];return 0};
+const REC=[];
+function unitHTML(){const U=UN.map(()=>[0,0]);REC.forEach(r=>{U[r[0]][0]+=r[1];U[r[0]][1]++});
+  let h='<h3>Performance by Unit</h3>',weak=[];
+  U.forEach((u,i)=>{if(!u[1])return;const p=Math.round(100*u[0]/u[1]);if(p<60)weak.push(UN[i]);
+    h+='<div class="ur"><span>'+UN[i]+'</span><div class="bw"><i style="width:'+p+'%;background:'+(p>=80?'#4ade80':p>=60?'#facc15':'#f87171')+'"></i></div><b>'+p+'%</b></div>'});
+  return h+'<h3>Revision Plan</h3><p>'+(weak.length?'Priority topics to review (below 60%): <br><b>'+weak.join(' · ')+'</b>':'No weak units detected — excellent coverage. Keep practicing with new attempts.')+'</p>'}
+function mark(id,state,msg){const el=document.getElementById(id);REC.push([unit(el.textContent),state=='ok'?1:state=='part'?.5:0]);el.classList.add(state);if(msg){const d=document.createElement('div');d.className='fb';d.textContent=msg;el.appendChild(d)}}
+function maxMatch(users,accs){let best=0;(function rec(i,used,c){if(i==users.length){best=Math.max(best,c);return}rec(i+1,used,c);accs.forEach((a,j)=>{if(!(used>>j&1)&&users[i]&&a.some(t=>users[i].includes(t)))rec(i+1,used|1<<j,c+1)})})(0,0,0);return best}
+
+function grade(force){
+  if(done)return;
+  const name=$('#uname').value.trim(),no=$('#uno').value.trim();
+  if(!force){
+    if(!name){alert("Please enter your name.");$('#uname').focus();return}
+    let un=0;MCQ.forEach((_,i)=>{if(radio('m'+i)===null)un++});TF.forEach((_,i)=>{if(radio('t'+i)===null)un++});
+    if(un&&!confirm(un+" multiple-choice / true-false questions are unanswered. Submit anyway?"))return;
   }
-  html += `</div>`;
-  return html;
+  done=true;clearInterval(tick);
+  const S={mcq:0,cs:0,tf:0,mt:0,term:0,fill:0,note:0};
+
+  MCQ.forEach((m,i)=>{const a=radio('m'+i),ok=a!==null&&+a===m[2];
+    if(ok)S.mcq+=W.mcq/MCQ.length;
+    mark('m'+i,ok?'ok':'bad',(ok?'':'✗ Correct answer: '+L[m[2]]+') '+m[1][m[2]]+(a===null?'  (not answered)':'  | Your answer: '+L[a]+') '+m[1][a])+'\n')+(m[3]?'ℹ '+m[3]:''))});
+
+  CASE.forEach((m,i)=>{const a=radio('c'+i),ok=a!==null&&+a===m[2];
+    if(ok)S.cs+=W.cs/CASE.length;
+    mark('c'+i,ok?'ok':'bad',(ok?'':'✗ Correct answer: '+L[m[2]]+') '+m[1][m[2]]+(a===null?'  (not answered)':'')+'\n')+'ℹ '+m[3])});
+
+  TF.forEach((t,i)=>{const a=radio('t'+i),ok=a!==null&&+a===t[1];
+    if(ok)S.tf+=W.tf/TF.length;
+    mark('t'+i,ok?'ok':'bad',ok?'':'✗ Correct answer: '+(t[1]?'True ✓':'False ×')+(a===null?'  (not answered)':'')+(t[2]?'\nℹ '+t[2]:''))});
+
+  MT.forEach((t,i)=>{const a=val('x'+i),ok=a!==''&&+a===t[1];
+    if(ok)S.mt+=W.mt/MT.length;
+    mark('x'+i,ok?'ok':'bad',ok?'':'✗ Correct answer: '+L[t[1]]+') '+MOPT[t[1]])});
+
+  TERM.forEach((t,i)=>{const a=norm(val('r'+i)),ok=a&&t[1].some(x=>a.includes(x));
+    if(ok)S.term+=W.term/TERM.length;
+    mark('r'+i,ok?'ok':'bad',ok?'':'✗ Correct answer: '+t[1][0].replace(/^./,c=>c.toUpperCase()))});
+
+  FILL.forEach((f,i)=>{const accs=f[1],users=accs.map((_,k)=>norm(val('f'+i+'_'+k)));let hit=0;
+    if(f[2])hit=maxMatch(users,accs);else users.forEach((u,k)=>{if(u&&accs[k].some(t=>u.includes(t)))hit++});
+    const fr=hit/accs.length;S.fill+=fr*W.fill/FILL.length;
+    mark('f'+i,fr==1?'ok':fr>0?'part':'bad',fr==1?'':'✗ Expected: '+accs.map(a=>a[0]).join(' / ')+'  ('+hit+'/'+accs.length+' correct)')});
+
+  NOTES.forEach((n,i)=>{const t=val('n'+i).toLowerCase(),kw=n[2];
+    const hit=kw.filter(k=>k.split('|').some(a=>t.includes(a))).length,need=Math.ceil(kw.length*0.7),fr=Math.min(1,hit/need);
+    S.note+=fr*W.note/NOTES.length;
+    mark('n'+i,fr>=1?'ok':fr>0?'part':'bad','Key points covered: '+hit+'/'+kw.length+'\n✔ Model answer: '+n[1])});
+
+  const tot=Object.values(S).reduce((a,b)=>a+b,0);
+  let g,c;
+  if(tot<50){g='FAIL';c='g-fail'}else if(tot<65){g='PASS';c='g-pass'}else if(tot<80){g='GOOD';c='g-good'}else if(tot<90){g='VERY GOOD';c='g-vg'}else{g='EXCELLENT';c='g-ex'}
+  $('#result').style.display='block';
+  $('#result').innerHTML='<p class="big '+c+'">'+esc(name||'Candidate')+(no?' (No: '+esc(no)+')':'')+' — '+tot.toFixed(1)+' / 100 — '+g+'</p>'
+   +'<table><tr><th>Section</th><th>Score</th></tr>'+SEC.map(s=>'<tr><td>'+s[1]+'</td><td>'+S[s[0]].toFixed(1)+' / '+W[s[0]]+'</td></tr>').join('')+'</table>'
+   +unitHTML()+'<p class="small">'+new Date().toLocaleString()+' · Time used: '+Math.round((5400-left)/60)+' min</p>'
+   +'<button class="btn" id="mis">Show only mistakes</button><button class="btn" id="prt">Print / Save PDF</button><button class="btn" id="rt">Retake</button>'
+   +'<p class="small">Copyright © 2026 and Prepared by Dr. Tamer A. Addissouky, PhD, MLS ASCP</p>';
+  $('#mis').onclick=()=>{document.body.classList.toggle('hide-ok')};
+  $('#prt').onclick=()=>window.print();
+  $('#rt').onclick=()=>location.reload();
+  document.querySelectorAll('#f input,#f textarea,#f select').forEach(e=>e.disabled=true);
+  $('#sub').style.display='none';
+  window.scrollTo({top:$('#result').offsetTop-60,behavior:'smooth'});
 }
-mcqs.forEach((q,i) => {
-  mcqContainer.innerHTML += createMCQ(q, i);
-});
-
-const fillContainer = document.getElementById("fill-container");
-fillBlanks.forEach((fb, i) => {
-  fillContainer.innerHTML += `<div class="question"><p><b>${fb.q}</b></p><input type="text" id="fb${81+i}" name="fb${81+i}" required></div>`;
-});
-
-const tfContainer = document.getElementById("tf-container");
-trueFalse.forEach((tf,i) => {
-  const qNum = 86 + i;
-  tfContainer.innerHTML += `<div class="question"><p><b>${tf.q}</b></p>
-    <label><input type="radio" name="tf${qNum}" value="true" required> True</label>
-    <label><input type="radio" name="tf${qNum}" value="false" required> False</label>
-  </div>`;
-});
-
-const idContainer = document.getElementById("id-container");
-identifyItems.forEach((id,i) => {
-  const qNum = 91 + i;
-  idContainer.innerHTML += `<div class="question"><p><b>${id.q}</b></p><input type="text" id="id${qNum}" name="id${qNum}" required></div>`;
-});
-
-const matchContainer = document.getElementById("match-container");
-const mp = matchPairs[0];
-let matchHTML = `<p><b>${mp.q}</b></p><table class="match-table"><thead><tr><th>Column A</th><th>Match Column B</th></tr></thead><tbody>`;
-mp.pairs.forEach((pair, idx) => {
-  const options = mp.pairs.map(p => p.b);
-  let optionsHTML = `<select name="match${96 + idx}" required><option value="">Select</option>`;
-  options.forEach(opt => {
-    optionsHTML += `<option value="${opt}">${opt}</option>`;
-  });
-  optionsHTML += `</select>`;
-  matchHTML += `<tr><td>${pair.a}</td><td>${optionsHTML}</td></tr>`;
-});
-matchHTML += `</tbody></table>`;
-matchContainer.innerHTML = matchHTML;
-
-const form = document.getElementById("testForm");
-const resultDiv = document.getElementById("result");
-const submitNameInput = document.getElementById("submitName");
-
-form.addEventListener("submit", function(e) {
-  e.preventDefault();
-  let score = 0;
-  let total = 100;
-
-  // Score MCQs 1-80
-  for(let i=0; i<mcqs.length; i++) {
-    let qNum = i+1;
-    let radios = form.elements["q"+qNum];
-    let val = null;
-    if(radios) {
-      for(let r of radios) {
-        if(r.checked) val = r.value;
-      }
-      if(val === mcqs[i].answer) score++;
-    }
-  }
-
-  // Score Fill in blanks 81-85 (case insensitive trim)
-  fillBlanks.forEach((fb,i) => {
-    let input = form.elements["fb"+(81+i)];
-    if(input) {
-      let val = input.value.trim().toLowerCase();
-      if(val === fb.answer.toLowerCase()) score++;
-    }
-  });
-
-  // Score True/False 86-90
-  trueFalse.forEach((tf,i) => {
-    const qNum = 86 + i;
-    let radios = form.elements["tf"+qNum];
-    let val = null;
-    if(radios) {
-      for(let r of radios) {
-        if(r.checked) val = r.value.toLowerCase();
-      }
-      if(val === tf.answer.toLowerCase()) score++;
-    }
-  });
-
-  // Score Identify Items 91-95 (allow case insensitive, ignore trailing spaces)
-  identifyItems.forEach((id,i) => {
-    let input = form.elements["id"+(91+i)];
-    if(input) {
-      let val = input.value.trim().toLowerCase();
-      let ans = id.answer.toLowerCase();
-      if(val === ans) score++;
-    }
-  });
-
-  // Score Match Type 96-100
-  let correctMatches = {
-    "1. Innate immunity": "A. Immediate, nonspecific defense",
-    "2. Acquired immunity": "B. Produces immunological memory",
-    "3. Neutrophils": "C. Most abundant phagocytic white cells",
-    "4. Natural killer cells": "D. Kill virus-infected or cancer cells",
-    "5. Complement": "E. Plasma proteins aiding pathogen destruction"
-  };
-  for(let i=0; i<5; i++) {
-    let sel = form.elements["match"+(96+i)];
-    let questionText = mp.pairs[i].a;
-    if(sel && sel.value === correctMatches[questionText]) {
-      score++;
-    }
-  }
-
-  let nameVal = submitNameInput.value.trim();
-  if(!nameVal) {
-    alert("Please enter your full name before submitting.");
-    return;
-  }
-  let status = "";
-  if(score < 60) status = "FAIL";
-  else if(score >= 60 && score <= 80) status = "PASS";
-  else if(score >80 && score <=90) status = "VERY GOOD";
-  else status = "EXCELLENT";
-
-  resultDiv.innerHTML = `<p>Thank you, <b>${nameVal}</b>! Your score is <b>${score} / ${total}</b>.<br>Status: <span style="color:#16213e;">${status}</span></p>`;
-
-  // Disable form after submit
-  form.querySelectorAll('input, select, button').forEach(elem => elem.disabled = true);
-  clearInterval(timerInterval);
-});
-
-// Timer 20 minutes countdown
-let totalSeconds = 20 * 60;
-const timeDisplay = document.getElementById("time");
-const timerInterval = setInterval(() => {
-  if(totalSeconds <= 0) {
-    clearInterval(timerInterval);
-    alert("Time is up! The test will be submitted automatically.");
-    form.requestSubmit();
-    return;
-  }
-  totalSeconds--;
-  let mins = Math.floor(totalSeconds / 60);
-  let secs = totalSeconds % 60;
-  timeDisplay.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
-}, 1000);
+const upd=()=>{let n=0;document.querySelectorAll('#f .q').forEach(q=>{if(q.querySelector('input:checked')||[...q.querySelectorAll('input[type=text],textarea,select')].some(e=>e.value.trim()))n++});$('#prog').textContent=n+' / '+total};
+$('#f').addEventListener('input',upd);$('#f').addEventListener('change',upd);upd();
+$('#sub').addEventListener('click',()=>grade(false));
+})();
 </script>
-
-
-
-</body></html>
+</body>
+</html>
